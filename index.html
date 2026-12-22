@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нажми на меня</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #09090b;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    /* Стартовый экран с текстом */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .start-text {
+      color: #ffffff;
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      animation: pulse 2.2s infinite ease-in-out;
+      transition: transform 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .start-screen:hover .start-text {
+      transform: scale(1.05);
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Анимация исчезновения текста при клике */
+    .start-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.15);
+      pointer-events: none;
+    }
+
+    /* Контейнер для видео (изначально скрыт и слегка уменьшен) */
+    .video-container {
+      width: 92vw;
+      height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+      
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+    }
+
+    /* Анимация появления видео */
+    .video-container.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Замени на contain, если нужно видеть кадр целиком без обрезки */
+      display: block;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Стартовый экран -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-text">нажми на меня</div>
+  </div>
+
+  <!-- Блок с видео -->
+  <div class="video-container" id="videoContainer">
+    <!-- Укажи здесь имя своего файла или ссылку -->
+    <video id="myVideo" src="edit.mp4" playsinline loop></video>
+  </div>
+
+  <script>
+    const startScreen = document.getElementById('startScreen');
+    const videoContainer = document.getElementById('videoContainer');
+    const video = document.getElementById('myVideo');
+
+    startScreen.addEventListener('click', () => {
+      // 1. Запускаем анимацию ухода текста
+      startScreen.classList.add('fade-out');
+      
+      // 2. Плавно проявляем и приближаем видео
+      videoContainer.classList.add('show');
+
+      // 3. Включаем звук и запускаем ролик
+      video.muted = false;
+      video.volume = 1.0;
+      video.play();
+    });
+  </script>
+
+</body>
+</html>
